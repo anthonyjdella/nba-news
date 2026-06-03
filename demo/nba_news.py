@@ -55,8 +55,8 @@ def send_text(input = None):
     client = Client(account_sid, auth_token)
 
     message = client.messages.create(
-        from_ = '${MY_TWILIO_NUMBER}',
-        to = '${ANTHONYS_NUMBER}',
+        from_ = os.environ['MY_TWILIO_NUMBER'],
+        to = os.environ['ANTHONYS_NUMBER'],
         body = get_headlines(input)
     )
 
